@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+:root { --navy:#17324d; --teal:#147d83; --mint:#e9f5f2; --ink:#21313f; --muted:#657786; }
+body { margin:0; font-family:Arial, Helvetica, sans-serif; color:var(--ink); background:#f3f6f8; }
+.hero { padding:34px max(5vw,24px); background:linear-gradient(120deg,#17324d,#147d83); color:white; display:flex; justify-content:space-between; align-items:center; gap:20px; }
+.hero h1 { margin:5px 0 10px; font-size:clamp(27px,4vw,42px); }
+.hero p { margin:0; color:#e2f1f2; }
+.eyebrow { font-size:12px; letter-spacing:2px; font-weight:bold; }
+.tag { border:1px solid #b9dddd; border-radius:30px; padding:9px 15px; white-space:nowrap; }
+.layout { max-width:1250px; margin:26px auto; padding:0 20px; display:grid; grid-template-columns:300px 1fr; gap:20px; }
+.panel { background:white; border:1px solid #dce5e9; border-radius:14px; padding:22px; box-shadow:0 5px 18px #18334d0b; }
+h2 { margin:0 0 16px; color:var(--navy); font-size:21px; }
+.controls label:not(.check) { display:block; font-weight:bold; font-size:13px; margin:16px 0 7px; }
+select { width:100%; padding:11px; border:1px solid #cbd7dd; border-radius:8px; background:white; font-size:14px; }
+.check { display:flex; gap:9px; align-items:center; margin:18px 0; font-size:14px; }
+button { width:100%; padding:12px; border:0; border-radius:8px; background:var(--teal); color:white; font-size:15px; font-weight:bold; cursor:pointer; margin-top:8px; }
+button:hover { filter:brightness(.94); }
+button.secondary { background:#e8eef1; color:var(--navy); }
+.result { background:var(--mint); border-left:4px solid var(--teal); padding:13px; border-radius:7px; margin-top:18px; min-height:100px; line-height:1.5; }
+.result p { margin:6px 0 0; font-size:13px; }
+.legend { display:grid; gap:10px; margin-top:18px; color:var(--muted); font-size:12px; }
+.legend span { display:flex; align-items:center; gap:8px; }
+.dot { width:11px; height:11px; border-radius:50%; display:inline-block; background:#1b8290; }
+.dot.selected { background:#e28a27; }
+.line { width:20px; border-top:3px solid #a8b9c2; display:inline-block; }
+.map-panel { min-width:0; }
+.map-heading { display:flex; justify-content:space-between; gap:12px; align-items:flex-start; }
+.map-heading p { margin:-8px 0 12px; color:var(--muted); font-size:13px; }
+.map-note { color:var(--muted); font-size:12px; }
+.campus-map { position:relative; width:100%; aspect-ratio:800 / 470; min-height:300px; border-radius:12px; overflow:hidden; background:
+  linear-gradient(35deg, transparent 48%, #dcefe4 49%, #dcefe4 51%, transparent 52%),
+  linear-gradient(145deg, transparent 48%, #e6f1e9 49%, #e6f1e9 51%, transparent 52%),
+  #f4f8ef; border:1px solid #dce8dc; }
+#paths { position:absolute; inset:0; width:100%; height:100%; }
+.edge { stroke:#a9bbc1; stroke-width:8; stroke-linecap:round; fill:none; }
+.edge.route { stroke:#e28a27; stroke-width:11; }
+#mapNodes { position:absolute; inset:0; }
+.node { position:absolute; transform:translate(-50%,-50%); width:112px; min-height:52px; border:2px solid #147d83; background:white; border-radius:10px; padding:7px 5px; text-align:center; font-size:12px; font-weight:bold; color:#17324d; box-shadow:0 3px 8px #17324d20; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.node small { font-size:10px; color:#657786; font-weight:normal; margin-top:3px; }
+.node.on-route { background:#fff3df; border-color:#e28a27; }
+.info { max-width:1210px; margin:0 auto 24px; }
+.steps { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.steps article { background:#f6f9fa; border-radius:9px; padding:15px; }
+.steps b { color:var(--teal); }
+.steps p { color:var(--muted); font-size:13px; line-height:1.5; margin-bottom:0; }
+footer { text-align:center; padding:18px; color:#71818b; font-size:12px; }
+@media (max-width:850px) { .layout { grid-template-columns:1fr; } .steps { grid-template-columns:1fr; } .hero { align-items:flex-start; flex-direction:column; } }
+@media (max-width:520px) { .campus-map { min-height:260px; } .node { width:82px; min-height:43px; font-size:10px; } .node small { font-size:9px; } .panel { padding:16px; } }

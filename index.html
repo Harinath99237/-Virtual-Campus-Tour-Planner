@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual Campus Tour Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">CAMPUS NAVIGATION SYSTEM</p>
+      <h1>Virtual Campus Tour Planner</h1>
+      <p>Find the shortest route between campus locations using Dijkstra's algorithm.</p>
+    </div>
+    <span class="tag">Micro Project</span>
+  </header>
+
+  <main class="layout">
+    <section class="panel controls">
+      <h2>Plan your route</h2>
+      <label for="start">Starting location</label>
+      <select id="start"></select>
+
+      <label for="destination">Destination</label>
+      <select id="destination"></select>
+
+      <label class="check">
+        <input type="checkbox" id="accessible">
+        Prefer accessible routes
+      </label>
+      <button id="findRoute">Find shortest route</button>
+      <button id="reset" class="secondary">Reset</button>
+
+      <div id="result" class="result" aria-live="polite">
+        <strong>Your route will appear here.</strong>
+        <p>Select a starting point and destination.</p>
+      </div>
+      <div class="legend">
+        <span><i class="dot building"></i> Campus location</span>
+        <span><i class="line"></i> Walkway</span>
+        <span><i class="dot selected"></i> Route stop</span>
+      </div>
+    </section>
+
+    <section class="panel map-panel">
+      <div class="map-heading">
+        <div><h2>Sample campus map</h2><p>Illustrative layout — edit locations in <code>script.js</code>.</p></div>
+        <span class="map-note">Not to scale</span>
+      </div>
+      <div id="campusMap" class="campus-map" role="img" aria-label="Diagram of sample campus locations and connecting walkways">
+        <svg id="paths" viewBox="0 0 800 470" preserveAspectRatio="xMidYMid meet"></svg>
+        <div id="mapNodes"></div>
+      </div>
+    </section>
+  </main>
+
+  <section class="panel info">
+    <h2>How it works</h2>
+    <div class="steps">
+      <article><b>1. Graph</b><p>Each campus location is a vertex. Each walkway is an edge with a distance.</p></article>
+      <article><b>2. Dijkstra's algorithm</b><p>The program repeatedly visits the unvisited location with the smallest known distance.</p></article>
+      <article><b>3. Route result</b><p>The shortest path and total distance are displayed. Accessible mode ignores walkways marked inaccessible.</p></article>
+    </div>
+  </section>
+  <footer>Virtual Campus Tour Planner · Sample dataset for academic demonstration</footer>
+  <script src="script.js"></script>
+</body>
+</html>
